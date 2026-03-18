@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "indian-trading-toolkit"
+version = "2026.3.0"
+description = "Reusable trading toolkit for Indian equity markets (NSE/BSE) with Zerodha Kite integration"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "Hitesh Gupta", email = "ihiteshgupta@gmail.com" },
+]
+keywords = ["trading", "india", "nse", "bse", "zerodha", "kite", "stocks"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "httpx>=0.25",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.30"]
+notifications = ["httpx>=0.25"]
+ml = ["scikit-learn>=1.3", "numpy>=1.24"]
+news = ["transformers>=4.30", "torch>=2.0"]
+all = ["indian-trading-toolkit[llm,notifications,ml,news]"]
+dev = ["pytest>=7.0", "ruff>=0.1"]
+
+[project.urls]
+Homepage = "https://github.com/ihiteshgupta/indian-trading-toolkit"
+Repository = "https://github.com/ihiteshgupta/indian-trading-toolkit"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trading_toolkit"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
